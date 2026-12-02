@@ -108,3 +108,7 @@ button { cursor: pointer; }
   .canvas-stage { padding:16px; justify-content:flex-start; align-items:flex-start; }
   .canvas-wrap { transform-origin:top left; }
 }
+
+/* Keep the Fabric canvas visually fitted to the responsive editor surface. */
+.canvas-wrap .canvas-container { width:100% !important; height:100% !important; }
+.canvas-wrap canvas { width:100% !important; height:100% !important; }
