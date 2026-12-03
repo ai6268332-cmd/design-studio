@@ -298,10 +298,8 @@ export default function App() {
     const preview = previewRef.current;
     const mask = maskRef.current;
     if (!preview || !mask || !image) return;
-    const maxW = 680, maxH = 440;
-    const ratio = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight, 1);
-    const w = Math.max(1, Math.round(image.naturalWidth * ratio));
-    const h = Math.max(1, Math.round(image.naturalHeight * ratio));
+    const w = image.naturalWidth;
+    const h = image.naturalHeight;
     preview.width = mask.width = w;
     preview.height = mask.height = h;
     const pctx = preview.getContext("2d");
@@ -325,13 +323,16 @@ export default function App() {
     const p = brushPoint(event);
     if (!p) return;
     const ctx = maskRef.current.getContext("2d");
-    ctx.beginPath(); ctx.arc(p.x, p.y, brushSize / 2, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    const scale = maskRef.current.width / maskRef.current.getBoundingClientRect().width;
+    ctx.beginPath(); ctx.arc(p.x, p.y, brushSize * scale / 2, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
   };
   const moveBrush = (event) => {
     if (!drawingRef.current || !maskRef.current) return;
     const p = brushPoint(event);
     const ctx = maskRef.current.getContext("2d");
-    ctx.lineTo(p.x, p.y); ctx.strokeStyle = "#fff"; ctx.lineWidth = brushSize;
+    const scale = maskRef.current.width / maskRef.current.getBoundingClientRect().width;
+    ctx.lineTo(p.x, p.y); ctx.strokeStyle = "#fff"; ctx.lineWidth = brushSize * scale;
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(p.x, p.y);
   };
